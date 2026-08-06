@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails-html-sanitizer', '>= 1.0.4'
+gem 'rails-html-sanitizer', '~> 1.4.3'
 gem 'sprockets', '>= 3.7.2'
 gem 'sprockets-rails', '3.1.1'
 
@@ -45,7 +45,7 @@ group :development, :test do
 
   # Debugging views gems
   gem 'binding_of_caller', '~> 0.7.2'
-  gem 'better_errors', '~> 2.1.1'
+  gem 'better_errors', '~> 2.8.0'
 
   # Testing gems
   gem 'm', '~> 1.3.1'
@@ -122,10 +122,10 @@ gem 'public_activity', '~> 1.4.2'
 
 gem 'rails-timeago', '~> 2.0'
 
-gem 'loofah', '>= 2.2.3'
+gem 'loofah', '~> 2.19.1'
 
 # Omniauth
-gem 'omniauth', '= 1.3.2'
+gem 'omniauth', '~> 1.9.2'
 gem 'omniauth-oauth2', '1.1.2'
 gem 'omniauth-twitter', '1.2.1'
 gem 'omniauth-soundcloud', '1.0.1'
