@@ -11,7 +11,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20260727000000) do
+ActiveRecord::Schema.define(version: 20261221000000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -138,7 +138,7 @@ ActiveRecord::Schema.define(version: 20260727000000) do
 
   add_index "taggings", ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true, using: :btree
   add_index "taggings", ["taggable_id", "taggable_type", "context"], name: "index_taggings_on_taggable_id_and_taggable_type_and_context", using: :btree
-  add_index "taggings", ["taggable_type", "context", "tag_id"], name: "index_taggings_on_type_context_tag_id", using: :btree
+  add_index "taggings", ["taggable_type", "context", "tag_id"], name: "taggings_type_ctx_tag_idx", using: :btree
 
   create_table "tags", force: :cascade do |t|
     t.string  "name"
@@ -170,5 +170,16 @@ ActiveRecord::Schema.define(version: 20260727000000) do
 
   add_index "users", ["email"], name: "index_users_on_email", unique: true, using: :btree
   add_index "users", ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true, using: :btree
+
+  execute <<-SQL.squish
+    CREATE INDEX artifacts_search_tsv_idx ON artifacts
+    USING GIN (to_tsvector('english',
+      coalesce(name, '') || ' ' ||
+      coalesce(description, '') || ' ' ||
+      coalesce(author, '') || ' ' ||
+      coalesce(extra_license_text, '')
+    ))
+  SQL
+  execute "CREATE INDEX tags_lower_name_idx ON tags (lower(name))"
 
 end
