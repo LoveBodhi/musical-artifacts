@@ -18,6 +18,8 @@ class StoredFile < ActiveRecord::Base
   end
 
   def increment_download_count
+    return if ReadOnlyMode.enabled?
+
     increment!(:download_count)
     artifact.update_column(:download_count, artifact.download_count + 1)
   end

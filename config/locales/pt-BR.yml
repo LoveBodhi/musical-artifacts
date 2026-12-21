@@ -76,6 +76,7 @@ pt-BR:
     signup: Registrar-se
     login: Entrar
     logout: Sair
+    read_only_mode: "Este site está atualmente em modo somente leitura. Alterações estão desativadas."
 
   layouts:
     application:

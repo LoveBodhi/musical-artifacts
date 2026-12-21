@@ -4,23 +4,24 @@
   - favorite_class = "#{common_class} favorite #{"hidden" if !can?(:favorite, artifact)}"
   - unfavorite_class = "#{common_class} unfavorite #{"hidden" if !can?(:unfavorite, artifact)}"
 
-  %span.side-button.favorite-artifact
-    - if current_user.present?
-      = link_to favorite_artifact_path(artifact), remote: true, class: favorite_class, method: :post do
-        %span.favorite-count= artifact.favorite_count
-        %i.fa.fa-star
-        .small-label= t('.favorite')
+  - unless read_only?
+    %span.side-button.favorite-artifact
+      - if current_user.present?
+        = link_to favorite_artifact_path(artifact), remote: true, class: favorite_class, method: :post do
+          %span.favorite-count= artifact.favorite_count
+          %i.fa.fa-star
+          .small-label= t('.favorite')
 
-      = link_to unfavorite_artifact_path(artifact), remote: true, class: unfavorite_class, method: :delete do
-        %span.favorite-count= artifact.favorite_count
-        %i.fa.fa-star
-        .small-label= t('.unfavorite')
+        = link_to unfavorite_artifact_path(artifact), remote: true, class: unfavorite_class, method: :delete do
+          %span.favorite-count= artifact.favorite_count
+          %i.fa.fa-star
+          .small-label= t('.unfavorite')
 
-    - else
-      = link_to new_user_session_path, class: "#{common_class} inactive-favorite" do
-        %span.favorite-count= artifact.favorite_count
-        %i.fa.fa-star
-        .small-label= t('.favorite')
+      - else
+        = link_to new_user_session_path, class: "#{common_class} inactive-favorite" do
+          %span.favorite-count= artifact.favorite_count
+          %i.fa.fa-star
+          .small-label= t('.favorite')
 
   - if can?(:download, artifact) && artifact.file.try(:url)
     = download_link(artifact, class: 'btn-download') do

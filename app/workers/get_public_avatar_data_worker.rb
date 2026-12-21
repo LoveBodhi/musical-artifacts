@@ -3,6 +3,8 @@ class GetPublicAvatarDataWorker
 
   # Tries to get username/avatar from gravatar (actually libravatar)
   def self.perform(user_id)
+    return if ReadOnlyMode.enabled?
+
     user = User.find(user_id)
 
     # Only fetch from users who registered with email

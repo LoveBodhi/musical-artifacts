@@ -4,6 +4,11 @@ class Ability
   def initialize(user)
     @user = user
 
+    if ReadOnlyMode.enabled?
+      initialize_read_only(user)
+      return
+    end
+
     can :download, Artifact do |artifact|
       artifact.downloadable? && artifact.approved?
     end
@@ -44,6 +49,31 @@ class Ability
   end
 
   private
+
+  def initialize_read_only(user)
+    can :download, Artifact do |artifact|
+      artifact.downloadable? && artifact.approved?
+    end
+
+    can :read, Artifact, approved: true
+    can :read, App
+
+    if user.present?
+      if user.admin?
+        can :read, :all
+        can :download, Artifact
+        can [:edit, :update], Setting
+      end
+
+      can [:show, :download], Artifact do |artifact|
+        artifact.owned_by?(user)
+      end
+
+      can :show, User
+      can :artifacts, User
+      can :favorites, User
+    end
+  end
 
   def favorited_ids
     @favorited_ids ||= Favorite.where(user_id: @user.id).pluck(:artifact_id).to_set
