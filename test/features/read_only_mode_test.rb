@@ -25,6 +25,32 @@ class ReadOnlyModeTest < Capybara::Rails::TestCase
     assert_no_link I18n.t('_other.signup')
   end
 
+  test "global message is shown together with the read-only notice" do
+    @setting.update!(global_message: 'Service will be migrated on Friday.')
+
+    visit artifacts_path
+
+    assert_content I18n.t('_other.read_only_mode')
+    assert_content 'Service will be migrated on Friday.'
+  end
+
+  test "global message is shown when not in read-only mode" do
+    @setting.update!(read_only: false, global_message: 'Scheduled maintenance on Friday.')
+
+    visit artifacts_path
+
+    assert_no_content I18n.t('_other.read_only_mode')
+    assert_content 'Scheduled maintenance on Friday.'
+  end
+
+  test "global message is not shown when blank" do
+    @setting.update!(read_only: false, global_message: '')
+
+    visit artifacts_path
+
+    assert_no_content I18n.t('_other.read_only_mode')
+  end
+
   test "login remains available" do
     login_with(@user, 'password123')
 

@@ -97,6 +97,9 @@
       - flash.each do |name, msg|
         = render 'notifications/alert', name: name, message: msg
 
+      - if @setting.global_message.present?
+        .alert.alert-warning.global-message{role: 'status'}= @setting.global_message
+
       - if read_only?
         .alert.alert-info.read-only-notice{role: 'status'}= t('_other.read_only_mode')
 
