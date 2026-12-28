@@ -19,6 +19,8 @@ class TagCleanupWorker
   }
 
   def self.perform(config = nil)
+    return if ReadOnlyMode.enabled?
+
     config ||= YAML.load_file(Rails.root.join('config', 'tag_cleanup.yml'))
 
     process_moves(config['moves'])

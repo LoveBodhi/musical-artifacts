@@ -2,6 +2,8 @@ class ArtifactCreatedNotificationWorker
   @queue = :low
 
   def self.perform(artifact_id)
+    return if ReadOnlyMode.enabled?
+
     artifact = Artifact.find(artifact_id)
     admins = User.where(admin: true)
 

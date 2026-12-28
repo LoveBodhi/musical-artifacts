@@ -1,4 +1,5 @@
 require 'zip'
+require 'tmpdir'
 
 # Overwrite existing files when extracting
 # We'll extract them to tmp anyways
@@ -25,22 +26,26 @@ module FileExtractor
 
         # Try to get the contents of each of the present files
         zip_file.glob('*').each do |entry|
-          name = File.join("/tmp/", entry.name)
-          extension = File.extname(name)[1..-1]
+          Dir.mktmpdir('zip-extractor') do |directory|
+            name = File.expand_path(entry.name, directory)
+            unless name.start_with?("#{directory}#{File::SEPARATOR}")
+              raise Zip::Error, "Entry path escapes extraction directory: #{entry.name}"
+            end
+            next if entry.symlink?
 
-          xt = FileExtractor.get_extractor(name, extension)
+            extension = File.extname(name)[1..-1]
+            xt = FileExtractor.get_extractor(name, extension)
 
-          # Only do the temp zip extracting if extractor is not nil
-          unless xt.null?
-            entry.extract(name)
-            files = xt.file_list
-            list += files.map{ |f| "#{entry.name}/#{f}" }
-
-            FileUtils.rm(name, :force => true)
+            # Only do the temp zip extracting if extractor is not nil
+            unless xt.null?
+              entry.extract(name)
+              files = xt.file_list
+              list += files.map{ |f| "#{entry.name}/#{f}" }
+            end
           end
         end
 
-      rescue Zip::Error => e
+      rescue Zip::Error, ArgumentError => e
         Rails.logger.error("[zip error] #{e.message}")
       end
 

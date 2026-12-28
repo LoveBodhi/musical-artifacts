@@ -2,6 +2,7 @@ require File.expand_path('../boot', __FILE__)
 
 require 'rails/all'
 require './lib/api_throttle'
+require './lib/read_only_mode'
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -24,6 +25,8 @@ module MusicalArtifacts
 
     # Do not swallow errors in after_commit/after_rollback callbacks.
     config.active_record.raise_in_transactional_callbacks = true
+
+    config.middleware.use ReadOnlyMode::Middleware
 
     # configure throttling options, 60 requests per minute to the artifacts and apps controllers
     if Rails.env == 'production'

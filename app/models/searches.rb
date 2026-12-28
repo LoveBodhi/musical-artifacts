@@ -9,19 +9,24 @@ class Searches
 
   def self.tags terms
     terms = sanitize_utf8(terms)
-    query = ActsAsTaggableOn::Tag.includes(:taggings).where(taggings: {context: 'tags'})
+    query = ActsAsTaggableOn::Tag.joins(:taggings).where(taggings: {context: 'tags'}).distinct
 
     query = query.named_like(terms) if terms.present?
     query
   end
 
   def self.recent_tags number
-    self.tags('').order('created_at DESC').last(number)
+    ActsAsTaggableOn::Tag
+      .joins(:taggings)
+      .where(taggings: {context: 'tags'})
+      .group('tags.id')
+      .order('MAX(taggings.created_at) DESC')
+      .limit(number)
   end
 
   def self.app_tags terms
     terms = sanitize_utf8(terms)
-    query = ActsAsTaggableOn::Tag.includes(:taggings).where(taggings: {context: 'software'})
+    query = ActsAsTaggableOn::Tag.joins(:taggings).where(taggings: {context: 'software'}).distinct
 
     query = query.named_like(terms) if terms.present?
     query
@@ -29,7 +34,7 @@ class Searches
 
   def self.file_format_tags terms
     terms = sanitize_utf8(terms)
-    query = ActsAsTaggableOn::Tag.includes(:taggings).where(taggings: {context: 'file_formats'})
+    query = ActsAsTaggableOn::Tag.joins(:taggings).where(taggings: {context: 'file_formats'}).distinct
 
     query = query.named_like(terms) if terms.present?
     query

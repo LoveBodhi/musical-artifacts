@@ -18,7 +18,7 @@ class SettingTest < ActiveSupport::TestCase
       :max_artifact_tags, :max_artifact_apps, :max_artifact_formats,
       :min_tag_search, :min_app_search, :min_format_search,
       :max_tag_results, :max_app_results, :max_format_results,
-      :enable_related_artifacts, :simple_tag_searches
+      :enable_related_artifacts, :simple_tag_searches, :read_only, :global_message
     ]
     assert_equal expected_attributes.sort, Setting.data_attributes.sort
   end
@@ -37,6 +37,14 @@ class SettingTest < ActiveSupport::TestCase
 
     setting.simple_tag_searches = false
     assert_not setting.simple_tag_searches?
+  end
+
+  def test_read_only
+    setting.read_only = true
+    assert setting.read_only?
+
+    setting.read_only = false
+    assert_not setting.read_only?
   end
 
 end

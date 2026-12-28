@@ -8,7 +8,11 @@ class SettingsController < InheritedResources::Base
   end
 
   def setting_params
+    if ReadOnlyMode.enabled?
+      params.require(:setting).permit(:read_only)
+    else
       params.require(:setting).permit(Setting.data_attributes)
+    end
   end
 
   private

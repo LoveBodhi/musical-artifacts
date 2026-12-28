@@ -44,8 +44,9 @@
     .col-sm-4
       = render 'layouts/static_notification_space'
 
-    .col-sm-4
-      %p.pad-top.pad-bottom= link_to t('.new'), new_artifact_path, class: 'btn btn-group-justified btn-new btn-lg'
+    - unless read_only?
+      .col-sm-4
+        %p.pad-top.pad-bottom= link_to t('.new'), new_artifact_path, class: 'btn btn-group-justified btn-new btn-lg'
 
     .col-sm-4
       = render 'filter_by_tags'

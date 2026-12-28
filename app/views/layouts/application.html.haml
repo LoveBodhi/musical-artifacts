@@ -77,7 +77,8 @@
               %li= link_to t('_other.logout'), destroy_user_session_path
             - else
               %li= link_to t('_other.login'), new_user_session_path
-              %li= link_to t('_other.signup'), new_user_registration_path
+              - unless read_only?
+                %li= link_to t('_other.signup'), new_user_registration_path
 
             %li= link_to t('.recent_activity'), activities_path
 
@@ -95,6 +96,12 @@
 
       - flash.each do |name, msg|
         = render 'notifications/alert', name: name, message: msg
+
+      - if @setting.global_message.present?
+        .alert.alert-warning.global-message{role: 'status'}= @setting.global_message
+
+      - if read_only?
+        .alert.alert-info.read-only-notice{role: 'status'}= t('_other.read_only_mode')
 
       = render 'notifications/current_notifications'
 

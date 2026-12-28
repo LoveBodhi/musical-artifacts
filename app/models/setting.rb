@@ -8,7 +8,7 @@ class Setting < ActiveRecord::Base
      :max_artifact_tags,:max_artifact_apps, :max_artifact_formats,
      :min_tag_search, :min_app_search, :min_format_search,
      :max_tag_results, :max_app_results, :max_format_results,
-     :enable_related_artifacts, :simple_tag_searches]
+     :enable_related_artifacts, :simple_tag_searches, :read_only, :global_message]
   end
   store_accessor :data, Setting.data_attributes
 
@@ -18,6 +18,10 @@ class Setting < ActiveRecord::Base
 
   def simple_tag_searches?
     ActiveRecord::Type::Boolean.new.type_cast_from_user(simple_tag_searches)
+  end
+
+  def read_only?
+    ActiveRecord::Type::Boolean.new.type_cast_from_user(read_only)
   end
 
   private

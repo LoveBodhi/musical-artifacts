@@ -1,5 +1,9 @@
 module ApplicationHelper
 
+  def read_only?
+    ReadOnlyMode.enabled?
+  end
+
   def application_title
     if content_for(:title).present?
       "#{content_for :title} | #{@setting.site_name}".html_safe

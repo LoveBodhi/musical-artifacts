@@ -56,6 +56,7 @@ en:
     signup: Sign Up
     login: Log in
     logout: Log out
+    read_only_mode: "This site is currently in read-only mode. Changes are disabled."
 
   layouts:
     application:

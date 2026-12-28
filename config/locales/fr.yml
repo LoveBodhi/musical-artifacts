@@ -68,6 +68,7 @@ fr:
     signup: S'inscrire
     login: Se connecter
     logout: Se déconnecter
+    read_only_mode: "Ce site est actuellement en mode lecture seule. Les modifications sont désactivées."
 
   layouts:
     application:
